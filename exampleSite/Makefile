@@ -9,16 +9,16 @@ help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "\033[36m%-15s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 serve: ## Serve site locally with live reload
-	hugo server -D --navigateToChanged
+	mise exec -- hugo server -D --navigateToChanged
 
 build: ## Build the site
-	hugo --minify
+	mise exec -- hugo --minify
 
 clean: ## Clean generated files
 	rm -rf public resources static/3D static/BoM static/Schematic static/kicad static/assembly
 
 vendor: ## Update vendored theme module
-	hugo mod get -u github.com/laenzlinger/hugo-kicad-site && hugo mod vendor
+	mise exec -- hugo mod get -u github.com/laenzlinger/hugo-kicad-site && mise exec -- hugo mod vendor
 
 kibot: ## Run KiBot and copy outputs into static
 	cd $(KICAD_DIR) && kibot -e $(SCHEMATIC) -b $(PCB) -c $(KIBOT_CONFIG) -d generated
